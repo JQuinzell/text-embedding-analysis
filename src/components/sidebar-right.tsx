@@ -6,6 +6,7 @@ import {
   SidebarFooter,
   SidebarHeader,
 } from '@/components/ui/sidebar'
+import { SelectedHighlight } from './SelectedHighlight'
 
 export function SidebarRight({
   ...props
@@ -17,7 +18,9 @@ export function SidebarRight({
       {...props}
     >
       <SidebarHeader className='border-sidebar-border h-16 border-b'></SidebarHeader>
-      <SidebarContent></SidebarContent>
+      <SidebarContent>
+        <SelectedHighlight />
+      </SidebarContent>
       <SidebarFooter></SidebarFooter>
     </Sidebar>
   )

@@ -8,7 +8,7 @@ type Props = {
 }
 
 export const Highlight = ({ highlight }: Props) => {
-  const highlightMap = useHighlights()
+  const { highlights: highlightMap } = useHighlights()
   return (
     <div className='border border-gray-200 rounded-lg p-4 mb-4'>
       <div className='flex items-center justify-between'>

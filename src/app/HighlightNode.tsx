@@ -1,5 +1,6 @@
 import { Handle, Position } from '@xyflow/react'
 import type { HighlightData } from './db'
+import { useHighlights } from './HighlightsContext'
 
 type Props = {
   data: {
@@ -7,8 +8,17 @@ type Props = {
   }
 }
 export function HighlightNode({ data }: Props) {
+  const { setSelectedHighlight } = useHighlights()
+
+  function handleClick() {
+    setSelectedHighlight(data.highlight)
+  }
+
   return (
-    <div className='relative p-4 flex flex-col items-center justify-center'>
+    <div
+      className='relative p-4 flex flex-col items-center justify-center'
+      onClick={handleClick}
+    >
       <div className='relative p-2 rounded-full aspect-square w-12 bg-purple-900 flex items-center justify-center'>
         <Handle
           type='target'

@@ -13,16 +13,14 @@ import {
 import { useMemo } from 'react'
 
 import '@xyflow/react/dist/style.css'
-import type { HighlightData } from './db'
 import { HighlightEdge } from './HighlightEdge'
 import { HighlightNode } from './HighlightNode'
+import { useHighlights } from './HighlightsContext'
 import { useD3Layout } from './useD3Layout'
 
-type Props = {
-  highlights: HighlightData[]
-}
-
-export function HighlightGraph({ highlights }: Props) {
+export function HighlightGraph() {
+  const { highlights: highlightMap } = useHighlights()
+  const highlights = Array.from(highlightMap.values())
   const [nodes, _setNodes, onNodesChange] = useNodesState(
     highlights.map((highlight) => ({
       id: highlight.id.toString(),

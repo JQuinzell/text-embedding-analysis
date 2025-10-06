@@ -1,10 +1,9 @@
-import Image from 'next/image'
-import { Highlights } from './Highlights'
+import { HighlightGraph } from './HighlightGraph'
 
 export default function Home() {
   return (
     <main>
-      <Highlights />
+      <HighlightGraph />
     </main>
   )
 }

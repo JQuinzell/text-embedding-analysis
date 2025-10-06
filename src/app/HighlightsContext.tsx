@@ -1,9 +1,15 @@
 'use client'
 
-import { createContext, useContext } from 'react'
+import { createContext, useContext, useMemo, useState } from 'react'
 import type { HighlightData } from '@/app/db'
 
-const HighlightsContext = createContext<Map<number, HighlightData>>(new Map())
+type HighlightsContextType = {
+  highlights: Map<number, HighlightData>
+  selectedHighlight: HighlightData | null
+  setSelectedHighlight: (highlight: HighlightData) => void
+}
+
+const HighlightsContext = createContext<HighlightsContextType | null>(null)
 
 type Props = {
   highlights: HighlightData[]
@@ -11,8 +17,13 @@ type Props = {
 }
 
 export const HighlightsProvider = ({ children, highlights }: Props) => {
-  const value = new Map(
-    highlights.map((highlight) => [highlight.id, highlight])
+  const map = new Map(highlights.map((highlight) => [highlight.id, highlight]))
+  const [selectedHighlight, setSelectedHighlight] =
+    useState<HighlightData | null>(null)
+
+  const value = useMemo(
+    () => ({ highlights: map, selectedHighlight, setSelectedHighlight }),
+    [map, selectedHighlight]
   )
   return (
     <HighlightsContext.Provider value={value}>
@@ -22,5 +33,9 @@ export const HighlightsProvider = ({ children, highlights }: Props) => {
 }
 
 export const useHighlights = () => {
-  return useContext(HighlightsContext)
+  const context = useContext(HighlightsContext)
+  if (!context) {
+    throw new Error('useHighlights must be used within a HighlightsProvider')
+  }
+  return context
 }

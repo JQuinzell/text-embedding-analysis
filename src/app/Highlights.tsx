@@ -1,9 +1,11 @@
 import { db } from '@/app/db'
-import { Highlight } from './Highlight'
-import { HighlightGraph } from './HighlightGraph'
 import { HighlightsProvider } from './HighlightsContext'
 
-export const Highlights = async () => {
+export const Highlights = async ({
+  children,
+}: {
+  children: React.ReactNode
+}) => {
   const highlights = await db.highlights.get()
   return (
     <HighlightsProvider highlights={highlights}>
@@ -14,7 +16,7 @@ export const Highlights = async () => {
           </li>
         ))}
       </ul> */}
-      <HighlightGraph highlights={highlights} />
+      {children}
     </HighlightsProvider>
   )
 }
