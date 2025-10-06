@@ -60,7 +60,7 @@ export function HighlightGraph({ highlights }: Props) {
   useD3Layout()
 
   return (
-    <div className='w-screen h-screen bg-gray-800'>
+    <div className='h-screen bg-gray-800'>
       <ReactFlow
         nodes={nodes}
         edges={edges}
