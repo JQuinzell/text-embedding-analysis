@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useMemo, useState } from 'react'
 import type { HighlightData } from '@/app/db'
+import type { ClusterResult } from './embeddings'
 
 type HighlightsContextType = {
   highlights: Map<number, HighlightData>
@@ -13,18 +14,29 @@ const HighlightsContext = createContext<HighlightsContextType | null>(null)
 
 type Props = {
   highlights: HighlightData[]
+  clusters: ClusterResult
   children: React.ReactNode
 }
 
-export const HighlightsProvider = ({ children, highlights }: Props) => {
+export const HighlightsProvider = ({
+  children,
+  highlights,
+  clusters,
+}: Props) => {
   const map = new Map(highlights.map((highlight) => [highlight.id, highlight]))
   const [selectedHighlight, setSelectedHighlight] =
     useState<HighlightData | null>(null)
 
   const value = useMemo(
-    () => ({ highlights: map, selectedHighlight, setSelectedHighlight }),
-    [map, selectedHighlight]
+    () => ({
+      highlights: map,
+      selectedHighlight,
+      setSelectedHighlight,
+      clusters,
+    }),
+    [map, selectedHighlight, clusters]
   )
+
   return (
     <HighlightsContext.Provider value={value}>
       {children}

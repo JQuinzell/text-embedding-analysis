@@ -2,7 +2,7 @@ import { existsSync, mkdirSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { z } from 'zod'
-import { embedText, similarity } from './embeddings'
+import { dbscan, embedText, similarity } from './embeddings'
 import {
   type Highlight,
   highlights as highlightsClient,
@@ -27,7 +27,7 @@ const ensureDir = (filePath: string) => {
   }
 }
 
-type HighlightEmbedding = {
+export type HighlightEmbedding = {
   highlightId: number
   embedding: number[]
 }
@@ -101,6 +101,22 @@ export const db = {
         JSON.stringify(embeddings, null, 2)
       )
       return embeddings
+    },
+  },
+  clusters: {
+    fileName: 'data/clusters.json',
+    get: async () => {
+      if (!existsSync(db.clusters.fileName)) {
+        const highlights = await db.highlights.get()
+        const embeddings = await db.embeddings.get()
+        const clusters = dbscan(highlights, embeddings, 0.2, 2)
+        // await db.clusters.save(clusters)
+        return clusters
+      }
+    },
+    save: async (clusters: ReturnType<typeof dbscan>) => {
+      ensureDir(db.clusters.fileName)
+      await writeFile(db.clusters.fileName, JSON.stringify(clusters, null, 2))
     },
   },
 }

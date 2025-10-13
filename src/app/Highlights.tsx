@@ -7,8 +7,9 @@ export const Highlights = async ({
   children: React.ReactNode
 }) => {
   const highlights = await db.highlights.get()
+  const clusters = await db.clusters.get()
   return (
-    <HighlightsProvider highlights={highlights}>
+    <HighlightsProvider highlights={highlights} clusters={clusters!}>
       {/* <ul>
         {highlights.map((highlight) => (
           <li key={highlight.id}>
